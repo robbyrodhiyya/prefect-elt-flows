@@ -39,9 +39,4 @@ def health_check_flow():
     metrics = check_mongodb_stats(mongo_uri, mongo_db_name)
     log_to_supabase(supabase_url, supabase_key, metrics)
 
-if __name__ == "__main__":
-    health_check_flow.serve(
-        name="stb-db-health-check",
-        cron="0 9 */3 * *",  # Jam 09:00 WIB setiap 3 hari sekali
-        limit=1              # Mencegah lonjakan RAM di STB
-    )
+
