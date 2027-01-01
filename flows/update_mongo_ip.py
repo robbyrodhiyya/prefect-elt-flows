@@ -13,7 +13,7 @@ LAST_IP_FILE = BASE_DIR / "last_ip.txt"
 @task(retries=2, retry_delay_seconds=10)
 def get_public_ip() -> str:
   logger = get_run_logger()
-  providers = ["https://ipify.org", "https://ifconfig.me"]
+  providers = ["https://ipify.org", "https://ifconfig.me/ip"]
 
   for url in providers:
     try:
@@ -34,7 +34,9 @@ def sync_mongo_access_list(
 ):
   logger = get_run_logger()
   auth = HTTPDigestAuth(public_key, private_key)
-  api_url = f"https://mongodb.com{group_id}/accessList"
+  base_host = "https://mongodb.com"
+  api_path = f"/api/atlas/v2/groups/{group_id}/accessList"
+  api_url = f"https://{base_host}{api_path}"
   headers = {
       "Accept": "application/vnd.atlas.2025-03-12+json",
       "Content-Type": "application/json",
